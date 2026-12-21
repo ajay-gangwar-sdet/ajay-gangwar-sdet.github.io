@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ajay Gangwar — Senior SDET & QA Lead</title>
-<meta name="description" content="Ajay Gangwar — Senior SDET & QA Lead. Playwright + TypeScript test automation, API & performance testing, and AI-powered testing for RBI-regulated fintech.">
+<meta name="description" content="Ajay Gangwar — Senior SDET & QA Lead. Playwright + TypeScript frameworks, API & performance engineering, and AI-powered testing for RBI-regulated fintech.">
 <meta property="og:title" content="Ajay Gangwar — Senior SDET & QA Lead">
 <meta property="og:description" content="I break fintech before your users do. Playwright · TypeScript · AI test automation · RBI-regulated TReDS.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ajay-gangwar-sdet.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2305080F'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%234ADE80'>&gt;_</text></svg>">
 <style>
   :root{
@@ -33,7 +34,7 @@
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
   .logo{font-family:var(--mono);color:var(--green);text-decoration:none;font-size:15px}
   .logo span{color:var(--dim)}
-  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
   nav ul a{text-decoration:none;color:var(--muted);font-size:14px}
   nav ul a:hover{color:var(--text)}
 
@@ -117,12 +118,32 @@
     .skills{grid-template-columns:repeat(2,1fr)}
   }
   @media (prefers-reduced-motion: reduce){ .cursor{animation:none} html{scroll-behavior:auto} }
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
+  .filters .f{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .filters .f.on,.filters .f:hover{color:var(--bg);background:var(--green);border-color:transparent}
+  .proj.featured{grid-column:1 / -1;border-color:rgba(74,222,128,.3);background:linear-gradient(135deg,rgba(74,222,128,.06),var(--panel) 55%)}
+  .flow{font-size:12px;color:var(--cyan);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 14px}
+  .flow i{font-style:normal;color:var(--dim)}
+  .proj p b{color:var(--text)}
+  .domain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .domain h4{margin:0 0 10px;font-size:16px}
+  .domain ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .domain li{margin-bottom:6px}
+  .lead-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .lead-grid .item{background:var(--panel);padding:20px}
+  .lead-grid b{display:block;font-size:15px;margin-bottom:6px}
+  .lead-grid span{color:var(--muted);font-size:14px}
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .edu div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .edu b{display:block}.edu span{color:var(--dim);font-family:var(--mono);font-size:13px}
+  @media (max-width:860px){ .domain,.lead-grid,.edu{grid-template-columns:1fr} .proj.featured{grid-column:auto} }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">ajay<span>@</span>qa-lead<span> ~</span></a>
-  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#domain">Domain</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <main class="wrap" id="top">
@@ -130,11 +151,11 @@
     <div>
       <div class="prompt">ajay@qa-lead <span>~</span> $ whoami</div>
       <h1>I break fintech<br><em>before your users do.</em></h1>
-      <p class="lead">I'm <b>Ajay Gangwar</b>, a <b>Senior SDET &amp; QA Lead</b> on an RBI-regulated TReDS exchange. I build Playwright + TypeScript automation, API &amp; performance test suites, and AI-powered testing tools for systems where a missed defect means a missed payment.</p>
+      <p class="lead">I'm <b>Ajay Gangwar</b>, a <b>Senior SDET &amp; QA Lead</b> on an RBI-regulated TReDS exchange. I build Playwright + TypeScript frameworks, API &amp; performance suites, and <b>AI-powered testing platforms</b> for systems where a missed defect means a missed payment.</p>
       <div class="ctas">
         <a class="btn primary" href="#projects">View my work →</a>
         <a class="btn" href="https://www.linkedin.com/in/ajay03jul/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/AJAY-C2FO" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://github.com/ajay-gangwar-sdet" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="term" aria-label="Animated terminal showing a passing Playwright test run">
@@ -144,10 +165,10 @@
   </header>
 
   <div class="stats">
-    <div class="stat"><b>8+ yrs</b><span>on one regulated fintech platform</span></div>
-    <div class="stat"><b>Dev → SDET</b><span>full-stack engineer turned QA Lead</span></div>
-    <div class="stat"><b>280+</b><span>test cases designed from PRDs, with full RTM</span></div>
-    <div class="stat"><b>50</b><span>concurrent buyers simulated in JMeter</span></div>
+    <div class="stat"><b>8+ yrs</b><span>on one RBI-regulated fintech platform, from developer to QA Lead</span></div>
+    <div class="stat"><b>288</b><span>test cases across 11 modules, with test plan &amp; RTM, for one platform</span></div>
+    <div class="stat"><b>5,000+</b><span>tests across 50+ apps: the scale my framework architecture is designed for</span></div>
+    <div class="stat"><b>50</b><span>concurrent buyers simulated in production-modelled JMeter runs</span></div>
   </div>
 
   <section id="about">
@@ -155,18 +176,18 @@
     <h2>Developer mindset, tester's instinct.</h2>
     <div class="about">
       <div>
-        <p>I've spent 8 years on the same fintech platform, first <b>building it</b> as a full-stack engineer (ReactJS, NodeJS, GraphQL), then <b>owning its quality</b> as an SDET and QA Lead. Because I know how the code is built, I know where it's likely to break.</p>
-        <p>Today I own the full QA lifecycle for <b>factoring, settlement, NACH, CKYC and NPCI-integrated flows</b> on C2TReDS, an RBI-regulated Trade Receivables Discounting System serving MSMEs, buyers and financiers. That covers test strategy, automation architecture, performance testing, release readiness and audit-ready traceability.</p>
-        <p>Right now I'm building <b>AI TestPilot</b>, an AI-assisted platform that records user flows and generates Playwright tests from them.</p>
+        <p>I've spent 8 years on the same fintech platform. I started by <b>building it</b> as a full-stack engineer (ReactJS, NodeJS, GraphQL, PostgreSQL), then moved to <b>owning its quality</b> as an SDET and QA Lead. Because I know how the code is built, I know where it's likely to break.</p>
+        <p>Today I own the full QA lifecycle for <b>C2TReDS</b>, an RBI-regulated Trade Receivables Discounting System serving MSMEs, buyers and financiers. That covers test strategy, automation architecture, performance engineering, release readiness and audit-ready traceability across <b>factoring, settlement, NACH, KYC/KYB and NPCI-integrated flows</b>.</p>
+        <p>My current focus is <b>AI in testing</b>. I'm building AI TestPilot, which turns recorded user flows into Playwright tests, and I'm designing Sentinel, a multi-agent AI test automation platform.</p>
       </div>
       <div class="card">
         <ul class="focus">
           <li>Playwright + TypeScript framework architecture</li>
-          <li>API, E2E &amp; performance testing (JMeter)</li>
+          <li>API, E2E &amp; performance engineering (JMeter)</li>
+          <li>AI-assisted test generation &amp; self-healing locators</li>
           <li>CI/CD quality gates on GitHub Actions &amp; Azure DevOps</li>
           <li>RBI-audit-ready regression traceability</li>
-          <li>AI-assisted test generation</li>
-          <li>Mentoring engineers on automation practices</li>
+          <li>QA strategy, test planning &amp; mentoring</li>
         </ul>
       </div>
     </div>
@@ -175,34 +196,101 @@
   <section id="projects">
     <div class="kicker">// projects</div>
     <h2>Things I've built.</h2>
+    <div class="filters" role="tablist" aria-label="Filter projects">
+      <button class="f on" data-f="all">All</button><button class="f" data-f="ai">AI</button><button class="f" data-f="automation">Automation</button><button class="f" data-f="performance">Performance</button><button class="f" data-f="tools">QA tools</button><button class="f" data-f="fullstack">Full-stack</button>
+    </div>
     <div class="projects">
-      <article class="proj">
-        <div class="tag">open source · <span class="badge-live">CI green</span></div>
+      <article class="proj featured" data-c="automation">
+        <div class="tag">open source · <span class="badge-live">CI green · 37/37</span></div>
         <h3>Playwright Fintech QA Framework</h3>
-        <p>A public, runnable version of how I structure automation for money-moving systems. 37 API, UI and E2E tests against a built-in invoice-discounting demo app: Page Objects, typed API client, custom fixtures, data-driven boundary tests, and an independent settlement oracle.</p>
+        <p>A public, runnable version of how I structure automation for money-moving systems. It has 37 API, UI and E2E tests against a built-in invoice-discounting demo app (upload → bid → accept → settlement). It uses Page Objects, a typed API client, custom fixtures, data-driven boundary tests and an independent settlement oracle, and its CI publishes a live report.</p>
         <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">POM</span><span class="chip">API testing</span><span class="chip">GitHub Actions</span></div>
-        <div class="links"><a href="https://github.com/AJAY-C2FO/playwright-fintech-qa-framework" target="_blank" rel="noopener">Code →</a><a href="https://ajay-c2fo.github.io/playwright-fintech-qa-framework/" target="_blank" rel="noopener">Live test report →</a></div>
+        <div class="links"><a href="https://github.com/ajay-gangwar-sdet/playwright-fintech-qa-framework" target="_blank" rel="noopener">Code →</a><a href="https://ajay-gangwar-sdet.github.io/playwright-fintech-qa-framework/" target="_blank" rel="noopener">Live test report →</a></div>
       </article>
-      <article class="proj">
+
+      <article class="proj" data-c="ai">
         <div class="tag">in progress · AI</div>
         <h3>AI TestPilot</h3>
-        <p>An AI-assisted testing platform: record a user flow, generate maintainable Playwright + TypeScript tests from it, and execute them. It cuts the time from a new feature to automated coverage. First applied to the UFX financial application.</p>
+        <p>An AI-powered autonomous testing platform. It records UI and API activity, has AI generate test cases from it, turns those into Playwright scripts, and runs them for a release. The first project it's applied to is UFX testing.</p>
+        <div class="flow mono">record UI + API <i>→</i> AI test cases <i>→</i> Playwright scripts <i>→</i> release run</div>
         <div class="chips"><span class="chip">LLMs</span><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Node.js</span></div>
       </article>
-      <article class="proj">
+
+      <article class="proj" data-c="ai">
+        <div class="tag">architecture · AI</div>
+        <h3>Sentinel: AI Test Automation Platform</h3>
+        <p>An enterprise test automation platform planned in 15 phases. For Phase 1 I delivered the architecture: C4 diagrams, a hexagonal core, self-healing locator chains, and multi-agent AI decision flows across multiple LLM providers.</p>
+        <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Kafka</span><span class="chip">Kubernetes</span><span class="chip">AWS / GCP</span><span class="chip">Multi-LLM</span></div>
+      </article>
+
+      <article class="proj" data-c="automation">
         <div class="tag">work · C2TReDS</div>
         <h3>UFX Enterprise Automation Framework</h3>
-        <p>Enterprise UI, API and E2E framework for the UFX financial application. It uses the Page Object Model, runs in CI on GitHub Actions / Azure DevOps, and is designed to scale across multiple applications and teams.</p>
-        <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">REST</span><span class="chip">Azure DevOps</span></div>
+        <p>A Playwright + TypeScript framework for UI, API and E2E testing of the UFX supply-chain-finance application. It's built in phases (login, programs, buyer, users and configuration onboarding, with seller upload next), with strict TypeScript/ESLint/Prettier and GitHub Actions CI. Its architecture is designed to scale to 50+ applications and 5,000+ tests on Azure DevOps.</p>
+        <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">ESLint</span><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span></div>
       </article>
-      <article class="proj">
+
+      <article class="proj" data-c="performance">
         <div class="tag">work · C2TReDS</div>
-        <h3>TReDS Performance Testing Suite</h3>
-        <p>JMeter suite for the invoice upload and bidding flows. It simulates 50 concurrent buyers across a GraphQL + S3 signed-URL + polling flow, with workload models built from production data. It identified Bulk Bid Placement as the top concurrency risk.</p>
-        <div class="chips"><span class="chip">JMeter</span><span class="chip">GraphQL</span><span class="chip">AWS S3</span><span class="chip">PostgreSQL</span></div>
+        <h3>TReDS Performance Engineering</h3>
+        <p>JMeter suites for invoice upload and bidding. They simulate 50 concurrent buyers across a GraphQL + S3 signed-URL + polling flow and track business metrics, FU creation via GraphQL polling, and one-time-upload guards. Workloads are modelled from production data (PostgreSQL extraction, Little's Law) with 1-year load projections. The work flagged <b>Bulk Bid Placement</b> as the top concurrency risk.</p>
+        <div class="chips"><span class="chip">JMeter</span><span class="chip">GraphQL</span><span class="chip">AWS S3</span><span class="chip">PostgreSQL</span><span class="chip">Little's Law</span></div>
+      </article>
+
+      <article class="proj" data-c="tools">
+        <div class="tag">tool · QA</div>
+        <h3>UFX Invoice Discount Verification Tool</h3>
+        <p>A self-contained desktop tool with 13 tabs covering the full QA workflow for checking invoice discount calculations. Testers can verify settlement maths independently, without depending on the application.</p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">Calculation oracle</span></div>
+      </article>
+
+      <article class="proj" data-c="tools">
+        <div class="tag">tool · test data</div>
+        <h3>Sellers &amp; Invoices Test Data Generator</h3>
+        <p>A standalone HTML utility that generates valid seller and invoice data in the platform's upload templates. It's being wired into the automation framework so that no test data has to be created or uploaded by hand.</p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Test data</span><span class="chip">Upload templates</span></div>
+      </article>
+
+      <article class="proj" data-c="tools">
+        <div class="tag">refactor · QA</div>
+        <h3>Invoice Reconciliation Tool Refactor</h3>
+        <p>Refactoring a monolithic ~1,400-line JavaScript QA and reconciliation tool for invoice validation into clean, modular, documented files that are easier to test and extend.</p>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Refactoring</span><span class="chip">Clean code</span></div>
+      </article>
+
+      <article class="proj" data-c="fullstack">
+        <div class="tag">side project · full-stack</div>
+        <h3>Village Community Records App</h3>
+        <p>A React + Vite + Supabase app for managing village family and member records, with bilingual Hindi/English names. It has ward and demographic filters, analytics such as custom age ranges, member search that opens the family on click, and a bulk master-data import that keeps existing contact details.</p>
+        <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Supabase</span><span class="chip">i18n</span></div>
       </article>
     </div>
-    <p class="note">Work projects are described at a high level; their code and data belong to my employer.</p>
+    <p class="note">Work projects are described at a high level. Their code and data belong to my employer.</p>
+  </section>
+
+  <section id="domain">
+    <div class="kicker">// domain</div>
+    <h2>Fintech flows I've put under test.</h2>
+    <div class="domain">
+      <div class="card"><h4>Settlement &amp; payments</h4><ul><li>Settlement Next Gen: multi-cycle NPCI payment files, partial FU batches, extension scenarios</li><li>NACH debit mandates &amp; limits</li><li>Repayment reminders &amp; obligation reports</li></ul></div>
+      <div class="card"><h4>KYC / KYB &amp; compliance</h4><ul><li>CKYC: search, bulk download, identifier priority chains, batch runs (87-case master suite)</li><li>Signzy seller &amp; buyer KYB, individual KYC</li><li>Name-as-per-PAN validation, CERSAI satisfaction files</li></ul></div>
+      <div class="card"><h4>Trading lifecycle</h4><ul><li>Invoice upload &amp; factoring unit creation via payment proposal</li><li>Financier auction, bidding &amp; counter-bid communication</li><li>PSU / Non-PSU tagging, seller management search</li></ul></div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="kicker">// leadership</div>
+    <h2>How I run quality.</h2>
+    <div class="lead-grid">
+      <div class="item"><b>QA foundations</b><span>Wrote the platform's QA Master Plan, Test Strategy and Automation Framework Guide</span></div>
+      <div class="item"><b>PRD → tests</b><span>Turned a PRD into 288 test cases across 11 modules, with a Confluence-ready test plan and RTM</span></div>
+      <div class="item"><b>Audit-ready</b><span>Merged regression and smoke suites with cumulative traceability across releases for RBI audits</span></div>
+      <div class="item"><b>Visibility</b><span>Built Confluence QA-metrics dashboards and sprint QA execution reports</span></div>
+      <div class="item"><b>Release readiness</b><span>Run sign-off, RCA and formal release notifications for production releases</span></div>
+      <div class="item"><b>Data-level testing</b><span>Map the transactional schema (invoices, factoring units, offer mappings) to test at the database level</span></div>
+      <div class="item"><b>Mentoring</b><span>Coach engineers on automation practices and a quality-first mindset</span></div>
+      <div class="item"><b>Now learning</b><span>LLM evaluation and testing with PromptFoo &amp; DeepEval</span></div>
+    </div>
   </section>
 
   <section id="experience">
@@ -214,9 +302,10 @@
         <div class="meta">Nov 2023 – present · Noida · Remote</div>
         <ul>
           <li>Architected the Playwright + TypeScript framework for UI, API and E2E testing of the UFX and TReDS applications, integrated into CI/CD</li>
-          <li>Lead QA for Factoring Units, NACH debit mandates, multi-cycle NPCI settlement, and CKYC / Signzy KYC &amp; KYB</li>
-          <li>Built JMeter performance tests and cumulative regression traceability for RBI audit compliance</li>
-          <li>Authored the QA Master Plan, Test Strategy and Framework Guide; run release readiness and RCA; mentor engineers</li>
+          <li>Lead QA for factoring units, NACH debit mandates, multi-cycle NPCI settlement, CKYC and Signzy KYC/KYB</li>
+          <li>Built production-modelled JMeter performance tests and RBI-audit regression traceability</li>
+          <li>Building AI TestPilot; designed the Sentinel AI automation platform architecture</li>
+          <li>Run release readiness and RCA; mentor engineers</li>
         </ul>
       </div>
       <div class="job">
@@ -224,21 +313,23 @@
         <div class="meta">Jan 2022 – Nov 2023 · Noida · Remote</div>
         <ul>
           <li>Automated UI tests with Playwright and unit tests with Jest, cutting manual testing effort by 40%</li>
-          <li>Integrated suites into Azure DevOps pipelines; API testing with Postman and REST Assured</li>
+          <li>Integrated suites into Azure DevOps pipelines; API testing with Postman and REST Assured; Docker &amp; Kubernetes deployments</li>
         </ul>
       </div>
       <div class="job">
         <h3>Software Engineer · C2FO</h3>
         <div class="meta">Jul 2018 – Dec 2021 · Noida</div>
-        <ul>
-          <li>Built the Early Payment Platform and Billing Automation with ReactJS, NodeJS, TypeScript, PostgreSQL and GraphQL</li>
-        </ul>
+        <ul><li>Built the Early Payment Platform and Billing Automation with ReactJS, NodeJS, TypeScript, PostgreSQL and GraphQL in a mono-repo</li></ul>
       </div>
       <div class="job">
         <h3>Intern · C2FO</h3>
         <div class="meta">Jan 2018 – Jul 2018</div>
         <ul><li>Core Java, JSP, MySQL, MongoDB and Jenkins, as my first exposure to the fintech domain</li></ul>
       </div>
+    </div>
+    <div class="edu">
+      <div><b>MCA, Computer Applications</b><span>SRMS Institutions (AKTU) · 2016 – 2018</span></div>
+      <div><b>BCA, Computer Applications</b><span>M.J.P. Rohilkhand University · 2013 – 2016</span></div>
     </div>
   </section>
 
@@ -247,9 +338,9 @@
     <h2>Tools I reach for.</h2>
     <div class="skills">
       <div class="card"><h4>automation</h4><div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Jest</span><span class="chip">POM</span><span class="chip">REST Assured</span><span class="chip">Postman</span></div></div>
-      <div class="card"><h4>performance</h4><div class="chips"><span class="chip">JMeter</span><span class="chip">Workload modelling</span><span class="chip">GraphQL</span><span class="chip">PostgreSQL</span></div></div>
-      <div class="card"><h4>devops</h4><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Datadog</span></div></div>
-      <div class="card"><h4>engineering &amp; ai</h4><div class="chips"><span class="chip">ReactJS</span><span class="chip">NodeJS</span><span class="chip">LLM test generation</span><span class="chip">Copilot</span><span class="chip">Cursor</span></div></div>
+      <div class="card"><h4>performance &amp; data</h4><div class="chips"><span class="chip">JMeter</span><span class="chip">Workload modelling</span><span class="chip">GraphQL</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span></div></div>
+      <div class="card"><h4>devops &amp; cloud</h4><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Kafka</span></div></div>
+      <div class="card"><h4>engineering &amp; ai</h4><div class="chips"><span class="chip">ReactJS</span><span class="chip">NodeJS</span><span class="chip">Supabase</span><span class="chip">LLM test generation</span><span class="chip">Copilot</span><span class="chip">Cursor</span></div></div>
     </div>
   </section>
 
@@ -261,6 +352,7 @@
       <div class="ctas">
         <a class="btn primary" href="https://www.linkedin.com/in/ajay03jul/" target="_blank" rel="noopener">Message me on LinkedIn</a>
         <a class="btn" href="mailto:ajaygangwar.mca@gmail.com">ajaygangwar.mca@gmail.com</a>
+        <a class="btn" href="https://github.com/ajay-gangwar-sdet" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
@@ -268,7 +360,6 @@
 <footer>© 2026 Ajay Gangwar · built by hand, tested by habit ✓</footer>
 
 <script>
-  // Types out a Playwright run in the hero terminal.
   const lines = [
     ['<span class="g">❯</span> <span class="w">npx playwright test</span> <span class="c">--grep @critical</span>', 500],
     ['', 250],
@@ -282,12 +373,14 @@
     ['<span class="g">  all green</span> <span class="d">·</span> <span class="y">RBI audit trail ✔</span> <span class="d">·</span> <span class="c">ready to ship</span><span class="cursor"></span>', 0],
   ];
   const el = document.getElementById('term');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { el.innerHTML = lines.map(l => l[0]).join('\n'); }
-  else {
-    let i = 0;
-    (function next(){ if (i >= lines.length) return; el.innerHTML += (i ? '\n' : '') + lines[i][0]; setTimeout(next, lines[i++][1]); })();
-  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = lines.map(l => l[0]).join('\n'); }
+  else { let i = 0; (function next(){ if (i >= lines.length) return; el.innerHTML += (i ? '\n' : '') + lines[i][0]; setTimeout(next, lines[i++][1]); })(); }
+
+  document.querySelectorAll('.filters .f').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters .f').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.proj').forEach(p => p.style.display = (f === 'all' || p.dataset.c === f) ? '' : 'none');
+  }));
 </script>
 </body>
 </html>
