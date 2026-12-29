@@ -3,389 +3,336 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ajay Gangwar — Senior SDET & QA Lead</title>
-<meta name="description" content="Ajay Gangwar — Senior SDET & QA Lead. Playwright + TypeScript frameworks, API & performance engineering, and AI-powered testing for RBI-regulated fintech.">
-<meta property="og:title" content="Ajay Gangwar — Senior SDET & QA Lead">
-<meta property="og:description" content="I break fintech before your users do. Playwright · TypeScript · AI test automation · RBI-regulated TReDS.">
+<title>Ajay Gangwar | Senior SDET, Test Automation Architecture</title>
+<meta name="description" content="Ajay Gangwar, Senior SDET. Test automation strategy and architecture for RBI-regulated fintech and payments platforms: Playwright, TypeScript, API and performance testing, and AI-driven testing.">
+<meta property="og:title" content="Ajay Gangwar | Senior SDET">
+<meta property="og:description" content="Test automation architecture for regulated financial systems. 8+ years on an RBI-regulated TReDS platform.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ajay-gangwar-sdet.github.io/">
+<meta property="og:image" content="https://ajay-gangwar-sdet.github.io/og-image-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:image" content="https://ajay-gangwar-sdet.github.io/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#05080F"><rect width='32' height='32' rx='7' fill='%2305080F'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%234ADE80'>&gt;_</text></svg>">
+<meta name="theme-color" content="#0B1F3A">
 <style>
+  @font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
   :root{
-    --bg:#05080F; --panel:#0A1120; --panel2:#0D1628; --line:rgba(148,163,184,.14);
-    --text:#E2E8F0; --muted:#8B9BB4; --dim:#6E7F9A;
-    --green:#4ADE80; --cyan:#22D3EE; --yellow:#FACC15; --purple:#C084FC; --blue:#60A5FA;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --navy:#0B1F3A; --navy2:#123056; --ink:#1B2433; --body:#3C4656; --muted:#6B7585;
+    --line:#E3E6EB; --paper:#FFFFFF; --wash:#F6F7F9; --gold:#C9A227; --link:#1F4E8C;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
     --sans: Inter, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-    background:
-      radial-gradient(900px 500px at 15% -10%, rgba(59,130,246,.16), transparent 60%),
-      radial-gradient(800px 500px at 100% 30%, rgba(34,197,94,.08), transparent 60%),
-      radial-gradient(rgba(120,170,255,.10) 1px, transparent 1.2px) 0 0/24px 24px;}
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  .mono{font-family:var(--mono)}
+  body{margin:0;background:var(--paper);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--link)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 
-  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(5,8,15,.72);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{font-family:var(--mono);color:var(--green);text-decoration:none;font-size:15px}
-  .logo span{color:var(--dim)}
-  nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
-  nav ul a{text-decoration:none;color:var(--muted);font-size:14px}
-  nav ul a:hover{color:var(--text)}
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .name{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--navy);text-decoration:none;letter-spacing:.005em}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav ul a{text-decoration:none;color:var(--body);font-size:14px}
+  nav ul a:hover{color:var(--navy)}
 
-  .hero{padding:96px 0 72px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-  .prompt{font-family:var(--mono);color:var(--green);font-size:15px}
-  .prompt span{color:var(--dim)}
-  h1{font-size:clamp(36px,4.6vw,54px);line-height:1.04;margin:16px 0 0;letter-spacing:-.025em;font-weight:800}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);font-size:18px;margin:22px 0 30px;max-width:520px}
-  .lead b{color:var(--text);font-weight:600}
+  .hero{background:linear-gradient(100deg,var(--navy) 0%,#0E2747 55%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 80px,rgba(255,255,255,.035) 80px 81px);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;padding-top:88px;padding-bottom:88px;position:relative;z-index:1}
+  .label{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9FB3CC}
+  .rule{width:56px;height:3px;background:var(--gold);margin:18px 0 22px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.2vw,48px);line-height:1.12;margin:0;color:#fff;letter-spacing:-.005em}
+  .lead{font-size:17.5px;color:#C8D4E3;margin:24px 0 32px;max-width:560px}
   .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);transition:.15s}
-  .btn.primary{background:var(--green);color:#04210F;border-color:transparent}
-  .btn.primary:hover{filter:brightness(1.08)}
-  .btn:hover{border-color:rgba(148,163,184,.35)}
+  .btn{display:inline-block;padding:11px 20px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn:hover{border-color:#fff}
+  .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+  .glance{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:26px 28px;align-self:center}
+  .glance h2{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9FB3CC;margin:0 0 14px}
+  .glance dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14.5px}
+  .glance dt{color:#9FB3CC}
+  .glance dd{margin:0;color:#fff}
 
-  .term{background:rgba(10,16,28,.94);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 90px rgba(34,211,238,.06);overflow:hidden}
-  .term .bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
-  .dot{width:11px;height:11px;border-radius:50%}
-  .term .ttl{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
-  .term pre{margin:0;padding:18px 20px;font-family:var(--mono);font-size:13.5px;line-height:1.85;min-height:290px;white-space:pre-wrap}
-  .g{color:var(--green)}.c{color:var(--cyan)}.y{color:var(--yellow)}.p{color:var(--purple)}.d{color:var(--dim)}.w{color:var(--text)}
-  .cursor{display:inline-block;width:8px;height:15px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stat{padding:30px 26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--serif);font-weight:600;font-size:34px;color:var(--navy);line-height:1.1}
+  .stat span{font-size:14px;color:var(--muted)}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:96px}
-  .stat{background:var(--panel);padding:22px 24px}
-  .stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em}
-  .stat span{color:var(--muted);font-size:13.5px}
+  section{padding:84px 0 0}
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  h2.t{font-family:var(--serif);font-weight:600;font-size:32px;color:var(--navy);margin:10px 0 30px;line-height:1.2}
+  h3{font-family:var(--serif);font-weight:600;color:var(--ink)}
+  b,strong{color:var(--ink)}
 
-  section{padding:0 0 96px}
-  .kicker{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.04em}
-  h2{font-size:32px;margin:8px 0 28px;letter-spacing:-.02em}
-  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
-  .about p{color:var(--muted);margin:0 0 16px;font-size:16.5px}
-  .about p b{color:var(--text)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
-  .focus li{margin:0 0 10px;color:var(--muted)}
-  .focus{list-style:none;padding:0;margin:0}
-  .focus li::before{content:"✓ ";color:var(--green);font-family:var(--mono)}
+  .summary{display:grid;grid-template-columns:1.45fr 1fr;gap:48px}
+  .summary p{margin:0 0 16px;font-size:16.5px}
+  .comp{border-left:3px solid var(--gold);padding:4px 0 4px 24px}
+  .comp h3{font-size:18px;margin:0 0 12px}
+  .comp ul{margin:0;padding-left:18px}
+  .comp li{margin-bottom:8px}
 
-  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  .proj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;transition:.15s}
-  .proj:hover{border-color:rgba(74,222,128,.35);transform:translateY(-2px)}
-  .proj .tag{font-family:var(--mono);font-size:12px;color:var(--dim)}
-  .proj h3{margin:8px 0 10px;font-size:19px}
-  .proj p{color:var(--muted);margin:0 0 16px;font-size:15px;flex:1}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-  .chip{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
-  .links{display:flex;gap:16px;font-size:14px}
-  .links a{color:var(--green);text-decoration:none;font-weight:600}
+  .ach{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+  .ach div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+  .ach div:nth-child(odd){padding-right:36px;border-right:1px solid var(--line)}
+  .ach div:nth-child(even){padding-left:36px}
+  .ach b{display:block;font-size:15.5px;margin-bottom:4px}
+  .ach span{font-size:15px}
+
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .proj{border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;background:#fff}
+  .proj.featured{grid-column:1/-1;background:var(--wash);border-left:3px solid var(--navy)}
+  .proj .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .proj h3{font-size:20px;margin:8px 0 10px}
+  .proj p{margin:0 0 16px;font-size:15px;flex:1}
+  .tech{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .links{display:flex;gap:20px;font-size:14px;font-weight:600}
+  .links a{text-decoration:none}
   .links a:hover{text-decoration:underline}
-  .badge-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--green)}
-  .badge-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-  .note{font-size:12.5px;color:var(--dim);margin-top:14px}
+  .note{font-size:13px;color:var(--muted);margin-top:16px}
 
-  .timeline{position:relative;padding-left:28px}
-  .timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--green),var(--cyan),transparent)}
-  .job{position:relative;margin-bottom:30px}
-  .job::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
-  .job h3{margin:0;font-size:18px}
-  .job .meta{font-family:var(--mono);font-size:13px;color:var(--dim);margin:2px 0 10px}
-  .job ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
-  .job li{margin-bottom:5px}
+  .domain{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+  .domain h3{font-size:18px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .domain ul{margin:0;padding-left:18px;font-size:15px}
+  .domain li{margin-bottom:6px}
 
-  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .skills .card h4{margin:0 0 12px;font-family:var(--mono);font-size:13px;color:var(--cyan);font-weight:500}
-  .skills .chips{margin:0}
+  .job{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+  .job .when{font-size:14px;color:var(--muted)}
+  .job .when b{display:block;color:var(--navy);font-size:15px}
+  .job h3{font-size:19px;margin:0 0 8px}
+  .job ul{margin:0;padding-left:18px;font-size:15.5px}
+  .job li{margin-bottom:6px}
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
+  .edu div{background:var(--wash);padding:18px 22px;border-radius:4px}
+  .edu b{display:block;font-family:var(--serif);font-size:17px;color:var(--navy)}
+  .edu span{font-size:14px;color:var(--muted)}
 
-  .contact{text-align:center;padding:72px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel),rgba(10,17,32,.4))}
-  .contact h2{margin-bottom:10px}
-  .contact p{color:var(--muted);margin:0 auto 26px;max-width:560px}
-  .contact .ctas{justify-content:center}
-  footer{padding:40px 0;color:var(--dim);font-size:13px;text-align:center;font-family:var(--mono)}
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .skills h3{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 10px}
+  .skills p{margin:0;font-size:15px}
+
+  .contact{margin:84px 0 0;background:var(--navy);color:#C8D4E3;padding:64px 0}
+  .contact h2{font-family:var(--serif);font-weight:600;font-size:30px;color:#fff;margin:10px 0 12px}
+  .contact p{max-width:640px;margin:0 0 26px}
+  footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 
   @media (max-width:860px){
     nav ul{display:none}
-    .hero{grid-template-columns:1fr;padding-top:56px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .about,.projects{grid-template-columns:1fr}
+    .hero .wrap,.summary,.domain,.edu,.projects,.ach{grid-template-columns:1fr}
+    .ach div:nth-child(odd){border-right:0;padding-right:0}.ach div:nth-child(even){padding-left:0}
+    .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat{padding:22px 16px}.stat b{font-size:26px}
     .skills{grid-template-columns:repeat(2,1fr)}
+    .job{grid-template-columns:1fr;gap:6px}
+    .proj.featured{grid-column:auto}
   }
-  @media (prefers-reduced-motion: reduce){ .cursor{animation:none} html{scroll-behavior:auto} }
-
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 22px}
-  .filters .f{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-  .filters .f.on,.filters .f:hover{color:var(--bg);background:var(--green);border-color:transparent}
-  .proj.featured{grid-column:1 / -1;border-color:rgba(74,222,128,.3);background:linear-gradient(135deg,rgba(74,222,128,.06),var(--panel) 55%)}
-  .flow{font-size:12px;color:var(--cyan);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 14px}
-  .flow i{font-style:normal;color:var(--dim)}
-  .proj p b{color:var(--text)}
-  .domain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .domain h4{margin:0 0 10px;font-size:16px}
-  .domain ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px}
-  .domain li{margin-bottom:6px}
-  .lead-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .lead-grid .item{background:var(--panel);padding:20px}
-  .lead-grid b{display:block;font-size:15px;margin-bottom:6px}
-  .lead-grid span{color:var(--muted);font-size:14px}
-  .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
-  .edu div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
-  .edu b{display:block}.edu span{color:var(--dim);font-family:var(--mono);font-size:13px}
-  @media (max-width:860px){ .domain,.lead-grid,.edu{grid-template-columns:1fr} .proj.featured{grid-column:auto} }
+  @media print{nav,.ctas{display:none}.hero{background:#fff;color:var(--ink)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><img src="favicon.svg" width="24" height="24" alt="" style="vertical-align:-6px;margin-right:10px;border-radius:5px">ajay<span>@</span>qa-lead<span> ~</span></a>
-  <ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#domain">Domain</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="name" href="#top">Ajay Gangwar</a>
+  <ul><li><a href="#summary">Summary</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#work">Selected work</a></li><li><a href="#experience">Experience</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
-<main class="wrap" id="top">
-  <header class="hero">
-    <div>
-      <div class="prompt">ajay@qa-lead <span>~</span> $ whoami</div>
-      <h1>I break fintech<br><em>before your users do.</em></h1>
-      <p class="lead">I'm <b>Ajay Gangwar</b>, a <b>Senior SDET &amp; QA Lead</b> on an RBI-regulated TReDS exchange. I build Playwright + TypeScript frameworks, API &amp; performance suites, and <b>AI-powered testing platforms</b> for systems where a missed defect means a missed payment.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#projects">View my work →</a>
-        <a class="btn" href="https://www.linkedin.com/in/ajay03jul/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/ajay-gangwar-sdet" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="label">Senior SDET &nbsp;·&nbsp; Fintech &amp; Payments</div>
+    <div class="rule"></div>
+    <h1>Test automation architecture for regulated financial systems</h1>
+    <p class="lead">I design and lead test automation for C2TReDS, an RBI-regulated Trade Receivables Discounting System, so that high-value settlement, payment and compliance releases ship with evidence rather than assumption.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#work">Selected work</a>
+      <a class="btn" href="https://www.linkedin.com/in/ajay03jul/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ajay-gangwar-sdet" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div class="term" aria-label="Animated terminal showing a passing Playwright test run">
-      <div class="bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="ttl">ajay@qa-lead: ~/treds-platform — zsh</span></div>
-      <pre id="term"></pre>
-    </div>
-  </header>
+  </div>
+  <aside class="glance" aria-label="Profile at a glance">
+    <h2>At a glance</h2>
+    <dl>
+      <dt>Role</dt><dd>Senior SDET, C2TReDS</dd>
+      <dt>Experience</dt><dd>8+ years, developer to test architecture</dd>
+      <dt>Domain</dt><dd>TReDS, factoring, NPCI settlement, NACH, KYC/KYB</dd>
+      <dt>Focus</dt><dd>Framework architecture, performance, AI-driven testing</dd>
+      <dt>Education</dt><dd>MCA, BCA (Computer Applications)</dd>
+      <dt>Based in</dt><dd>Noida, India · open to international roles</dd>
+    </dl>
+  </aside>
+</div></header>
 
+<div class="wrap">
   <div class="stats">
-    <div class="stat"><b>8+ yrs</b><span>on one RBI-regulated fintech platform, from developer to QA Lead</span></div>
-    <div class="stat"><b>288</b><span>test cases across 11 modules, with test plan &amp; RTM, for one platform</span></div>
-    <div class="stat"><b>5,000+</b><span>tests across 50+ apps: the scale my framework architecture is designed for</span></div>
-    <div class="stat"><b>50</b><span>concurrent buyers simulated in production-modelled JMeter runs</span></div>
+    <div class="stat"><b>8+ years</b><span>on one RBI-regulated fintech platform</span></div>
+    <div class="stat"><b>288</b><span>test cases across 11 modules, traced to one PRD</span></div>
+    <div class="stat"><b>50+ apps</b><span>and 5,000+ tests: the scale the framework is built for</span></div>
+    <div class="stat"><b>40%</b><span>reduction in manual testing effort through automation</span></div>
   </div>
 
-  <section id="about">
-    <div class="kicker">// about</div>
-    <h2>Developer mindset, tester's instinct.</h2>
-    <div class="about">
+  <section id="summary">
+    <div class="kicker">Summary</div>
+    <h2 class="t">Engineer first, now accountable for release confidence</h2>
+    <div class="summary">
       <div>
-        <p>I've spent 8 years on the same fintech platform. I started by <b>building it</b> as a full-stack engineer (ReactJS, NodeJS, GraphQL, PostgreSQL), then moved to <b>owning its quality</b> as an SDET and QA Lead. Because I know how the code is built, I know where it's likely to break.</p>
-        <p>Today I own the full QA lifecycle for <b>C2TReDS</b>, an RBI-regulated Trade Receivables Discounting System serving MSMEs, buyers and financiers. That covers test strategy, automation architecture, performance engineering, release readiness and audit-ready traceability across <b>factoring, settlement, NACH, KYC/KYB and NPCI-integrated flows</b>.</p>
-        <p>My current focus is <b>AI in testing</b>. I'm building AI TestPilot, which turns recorded user flows into Playwright tests, and I'm designing Sentinel, a multi-agent AI test automation platform.</p>
+        <p>I have spent more than eight years on the same fintech platform. I began as a full-stack engineer building it (ReactJS, NodeJS, GraphQL, PostgreSQL) and moved into test engineering, where I now lead automation strategy for C2TReDS. Knowing how the system is built tells me where it is most likely to fail.</p>
+        <p>My remit covers test strategy, automation architecture, performance testing, release readiness and audit-ready traceability across factoring, settlement, NACH mandates, KYC/KYB and NPCI-integrated payment flows.</p>
+        <p>I am currently leading AI TestPilot, which generates Playwright tests from recorded user flows, and have designed the architecture for Sentinel, a multi-agent test automation platform.</p>
       </div>
-      <div class="card">
-        <ul class="focus">
-          <li>Playwright + TypeScript framework architecture</li>
-          <li>API, E2E &amp; performance engineering (JMeter)</li>
-          <li>AI-assisted test generation &amp; self-healing locators</li>
-          <li>CI/CD quality gates on GitHub Actions &amp; Azure DevOps</li>
-          <li>RBI-audit-ready regression traceability</li>
-          <li>QA strategy, test planning &amp; mentoring</li>
+      <div class="comp">
+        <h3>Core competencies</h3>
+        <ul>
+          <li>Test automation strategy and framework architecture</li>
+          <li>API, end-to-end and performance testing</li>
+          <li>CI/CD release gates on GitHub Actions and Azure DevOps</li>
+          <li>Regulatory traceability for RBI audits</li>
+          <li>AI-driven test generation and self-healing locators</li>
+          <li>Test planning, release sign-off and mentoring</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="projects">
-    <div class="kicker">// projects</div>
-    <h2>Things I've built.</h2>
-    <div class="filters" role="tablist" aria-label="Filter projects">
-      <button class="f on" data-f="all">All</button><button class="f" data-f="ai">AI</button><button class="f" data-f="automation">Automation</button><button class="f" data-f="performance">Performance</button><button class="f" data-f="tools">QA tools</button><button class="f" data-f="fullstack">Full-stack</button>
+  <section id="achievements">
+    <div class="kicker">Key achievements</div>
+    <h2 class="t">Selected results</h2>
+    <div class="ach">
+      <div><b>Automation framework architecture</b><span>Designed the Playwright and TypeScript framework for UI, API and end-to-end testing of the UFX and TReDS applications, built to scale to 50+ applications and 5,000+ tests.</span></div>
+      <div><b>Concurrency risk identified before release</b><span>Built JMeter workloads from production data simulating 50 concurrent buyers; identified bulk bid placement as the platform's highest concurrency risk.</span></div>
+      <div><b>Requirements to tests, fully traced</b><span>Translated a single PRD into 288 test cases across 11 modules, with a test plan and requirements traceability matrix.</span></div>
+      <div><b>Audit-ready regression</b><span>Consolidated regression and smoke suites with cumulative traceability across releases to support RBI compliance reviews.</span></div>
+      <div><b>Test engineering standards</b><span>Authored the platform's master test plan, test strategy and automation framework guide, and introduced release-metrics dashboards.</span></div>
+      <div><b>Reduced manual effort by 40%</b><span>Automated UI and unit testing at C2FO with Playwright and Jest, integrated into Azure DevOps pipelines.</span></div>
     </div>
+  </section>
+
+  <section id="work">
+    <div class="kicker">Selected work</div>
+    <h2 class="t">Platforms and frameworks</h2>
     <div class="projects">
-      <article class="proj featured" data-c="automation">
-        <div class="tag">open source · <span class="badge-live">CI green · 37/37</span></div>
-        <h3>Playwright Fintech QA Framework</h3>
-        <p>A public, runnable version of how I structure automation for money-moving systems. It has 37 API, UI and E2E tests against a built-in invoice-discounting demo app (upload → bid → accept → settlement). It uses Page Objects, a typed API client, custom fixtures, data-driven boundary tests and an independent settlement oracle, and its CI publishes a live report.</p>
-        <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">POM</span><span class="chip">API testing</span><span class="chip">GitHub Actions</span></div>
-        <div class="links"><a href="https://github.com/ajay-gangwar-sdet/playwright-fintech-qa-framework" target="_blank" rel="noopener">Code →</a><a href="https://ajay-gangwar-sdet.github.io/playwright-fintech-qa-framework/" target="_blank" rel="noopener">Live test report →</a></div>
+      <article class="proj featured">
+        <div class="tag">Open source · CI passing, 37 of 37 tests</div>
+        <h3>Playwright Fintech Test Automation Framework</h3>
+        <p>A public reference implementation of how I structure automation for payment systems: 37 API, UI and end-to-end tests against an invoice-discounting demo application (upload, bid, accept, settlement). It uses page objects, a typed API client, custom fixtures, data-driven boundary tests and an independent settlement calculation, and publishes a live test report from CI.</p>
+        <p class="tech">Playwright · TypeScript · Page Object Model · API testing · GitHub Actions</p>
+        <div class="links"><a href="https://github.com/ajay-gangwar-sdet/playwright-fintech-qa-framework" target="_blank" rel="noopener">Source code</a><a href="https://ajay-gangwar-sdet.github.io/playwright-fintech-qa-framework/" target="_blank" rel="noopener">Live test report</a></div>
       </article>
 
-      <article class="proj" data-c="ai">
-        <div class="tag">in progress · AI</div>
+      <article class="proj">
+        <div class="tag">AI · In progress</div>
         <h3>AI TestPilot</h3>
-        <p>An AI-powered autonomous testing platform. It records UI and API activity, has AI generate test cases from it, turns those into Playwright scripts, and runs them for a release. The first project it's applied to is UFX testing.</p>
-        <div class="flow mono">record UI + API <i>→</i> AI test cases <i>→</i> Playwright scripts <i>→</i> release run</div>
-        <div class="chips"><span class="chip">LLMs</span><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Node.js</span></div>
+        <p>An AI-driven testing platform that records UI and API activity, generates test cases with a language model, converts them into Playwright scripts and executes them for each release. First deployed on the UFX application.</p>
+        <p class="tech">LLMs · Playwright · TypeScript · Node.js</p>
       </article>
 
-      <article class="proj" data-c="ai">
-        <div class="tag">architecture · AI</div>
-        <h3>Sentinel: AI Test Automation Platform</h3>
-        <p>An enterprise test automation platform planned in 15 phases. For Phase 1 I delivered the architecture: C4 diagrams, a hexagonal core, self-healing locator chains, and multi-agent AI decision flows across multiple LLM providers.</p>
-        <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Kafka</span><span class="chip">Kubernetes</span><span class="chip">AWS / GCP</span><span class="chip">Multi-LLM</span></div>
+      <article class="proj">
+        <div class="tag">AI · Architecture</div>
+        <h3>Sentinel: Test Automation Platform</h3>
+        <p>An enterprise test automation platform planned in 15 phases. I delivered the Phase 1 architecture: C4 diagrams, a hexagonal core, self-healing locator chains and multi-agent decision flows across several LLM providers.</p>
+        <p class="tech">Playwright · TypeScript · Kafka · Kubernetes · AWS / GCP · Multi-LLM</p>
       </article>
 
-      <article class="proj" data-c="automation">
-        <div class="tag">work · C2TReDS</div>
+      <article class="proj">
+        <div class="tag">C2TReDS · Automation</div>
         <h3>UFX Enterprise Automation Framework</h3>
-        <p>A Playwright + TypeScript framework for UI, API and E2E testing of the UFX supply-chain-finance application. It's built in phases (login, programs, buyer, users and configuration onboarding, with seller upload next), with strict TypeScript/ESLint/Prettier and GitHub Actions CI. Its architecture is designed to scale to 50+ applications and 5,000+ tests on Azure DevOps.</p>
-        <div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">ESLint</span><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span></div>
+        <p>A Playwright and TypeScript framework for UI, API and end-to-end testing of the UFX supply-chain finance application, delivered in phases from login to buyer, user and configuration onboarding, with strict linting and CI on GitHub Actions.</p>
+        <p class="tech">Playwright · TypeScript · ESLint · GitHub Actions · Azure DevOps</p>
       </article>
 
-      <article class="proj" data-c="performance">
-        <div class="tag">work · C2TReDS</div>
+      <article class="proj">
+        <div class="tag">C2TReDS · Performance</div>
         <h3>TReDS Performance Engineering</h3>
-        <p>JMeter suites for invoice upload and bidding. They simulate 50 concurrent buyers across a GraphQL + S3 signed-URL + polling flow and track business metrics, FU creation via GraphQL polling, and one-time-upload guards. Workloads are modelled from production data (PostgreSQL extraction, Little's Law) with 1-year load projections. The work flagged <b>Bulk Bid Placement</b> as the top concurrency risk.</p>
-        <div class="chips"><span class="chip">JMeter</span><span class="chip">GraphQL</span><span class="chip">AWS S3</span><span class="chip">PostgreSQL</span><span class="chip">Little's Law</span></div>
+        <p>JMeter suites for invoice upload and bidding across a GraphQL, S3 signed-URL and polling flow. Workloads were modelled from production data using Little's Law, with one-year load projections.</p>
+        <p class="tech">JMeter · GraphQL · AWS S3 · PostgreSQL</p>
       </article>
 
-      <article class="proj" data-c="tools">
-        <div class="tag">tool · QA</div>
-        <h3>UFX Invoice Discount Verification Tool</h3>
-        <p>A self-contained desktop tool with 13 tabs covering the full QA workflow for checking invoice discount calculations. Testers can verify settlement maths independently, without depending on the application.</p>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">Calculation oracle</span></div>
+      <article class="proj">
+        <div class="tag">C2TReDS · Tooling</div>
+        <h3>Invoice Discount Verification Tool</h3>
+        <p>A self-contained desktop tool with 13 modules that lets engineers verify invoice discount and settlement calculations independently of the application.</p>
+        <p class="tech">JavaScript · HTML · Calculation verification</p>
       </article>
 
-      <article class="proj" data-c="tools">
-        <div class="tag">tool · test data</div>
-        <h3>Sellers &amp; Invoices Test Data Generator</h3>
-        <p>A standalone HTML utility that generates valid seller and invoice data in the platform's upload templates. It's being wired into the automation framework so that no test data has to be created or uploaded by hand.</p>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Test data</span><span class="chip">Upload templates</span></div>
+      <article class="proj">
+        <div class="tag">C2TReDS · Test data</div>
+        <h3>Seller and Invoice Data Generator</h3>
+        <p>A utility that produces valid seller and invoice records in the platform's upload templates, being integrated into the automation framework to remove manual data preparation.</p>
+        <p class="tech">JavaScript · Test data management</p>
       </article>
 
-      <article class="proj" data-c="tools">
-        <div class="tag">refactor · QA</div>
-        <h3>Invoice Reconciliation Tool Refactor</h3>
-        <p>Refactoring a monolithic ~1,400-line JavaScript QA and reconciliation tool for invoice validation into clean, modular, documented files that are easier to test and extend.</p>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">Refactoring</span><span class="chip">Clean code</span></div>
-      </article>
-
-      <article class="proj" data-c="fullstack">
-        <div class="tag">side project · full-stack</div>
-        <h3>Village Community Records App</h3>
-        <p>A React + Vite + Supabase app for managing village family and member records, with bilingual Hindi/English names. It has ward and demographic filters, analytics such as custom age ranges, member search that opens the family on click, and a bulk master-data import that keeps existing contact details.</p>
-        <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Supabase</span><span class="chip">i18n</span></div>
+      <article class="proj">
+        <div class="tag">Independent · Full-stack</div>
+        <h3>Village Community Records Application</h3>
+        <p>A React, Vite and Supabase application for managing village family and member records with bilingual Hindi and English names, ward and demographic filters, analytics and bulk data import.</p>
+        <p class="tech">React · Vite · Supabase · i18n</p>
       </article>
     </div>
-    <p class="note">Work projects are described at a high level. Their code and data belong to my employer.</p>
+    <p class="note">Employer projects are described at a high level; their code and data belong to the company.</p>
   </section>
 
   <section id="domain">
-    <div class="kicker">// domain</div>
-    <h2>Fintech flows I've put under test.</h2>
+    <div class="kicker">Domain</div>
+    <h2 class="t">Financial workflows under test</h2>
     <div class="domain">
-      <div class="card"><h4>Settlement &amp; payments</h4><ul><li>Settlement Next Gen: multi-cycle NPCI payment files, partial FU batches, extension scenarios</li><li>NACH debit mandates &amp; limits</li><li>Repayment reminders &amp; obligation reports</li></ul></div>
-      <div class="card"><h4>KYC / KYB &amp; compliance</h4><ul><li>CKYC: search, bulk download, identifier priority chains, batch runs (87-case master suite)</li><li>Signzy seller &amp; buyer KYB, individual KYC</li><li>Name-as-per-PAN validation, CERSAI satisfaction files</li></ul></div>
-      <div class="card"><h4>Trading lifecycle</h4><ul><li>Invoice upload &amp; factoring unit creation via payment proposal</li><li>Financier auction, bidding &amp; counter-bid communication</li><li>PSU / Non-PSU tagging, seller management search</li></ul></div>
-    </div>
-  </section>
-
-  <section id="leadership">
-    <div class="kicker">// leadership</div>
-    <h2>How I run quality.</h2>
-    <div class="lead-grid">
-      <div class="item"><b>QA foundations</b><span>Wrote the platform's QA Master Plan, Test Strategy and Automation Framework Guide</span></div>
-      <div class="item"><b>PRD → tests</b><span>Turned a PRD into 288 test cases across 11 modules, with a Confluence-ready test plan and RTM</span></div>
-      <div class="item"><b>Audit-ready</b><span>Merged regression and smoke suites with cumulative traceability across releases for RBI audits</span></div>
-      <div class="item"><b>Visibility</b><span>Built Confluence QA-metrics dashboards and sprint QA execution reports</span></div>
-      <div class="item"><b>Release readiness</b><span>Run sign-off, RCA and formal release notifications for production releases</span></div>
-      <div class="item"><b>Data-level testing</b><span>Map the transactional schema (invoices, factoring units, offer mappings) to test at the database level</span></div>
-      <div class="item"><b>Mentoring</b><span>Coach engineers on automation practices and a quality-first mindset</span></div>
-      <div class="item"><b>Now learning</b><span>LLM evaluation and testing with PromptFoo &amp; DeepEval</span></div>
+      <div><h3>Settlement and payments</h3><ul><li>Multi-cycle NPCI payment files, partial batches and extensions</li><li>NACH debit mandates and limits</li><li>Repayment reminders and obligation reporting</li></ul></div>
+      <div><h3>KYC, KYB and compliance</h3><ul><li>CKYC search, bulk download and batch processing (87-case suite)</li><li>Signzy seller and buyer KYB, individual KYC</li><li>PAN name validation and CERSAI filings</li></ul></div>
+      <div><h3>Trading lifecycle</h3><ul><li>Invoice upload and factoring unit creation</li><li>Financier auctions, bidding and counter-bids</li><li>PSU and non-PSU classification, seller management</li></ul></div>
     </div>
   </section>
 
   <section id="experience">
-    <div class="kicker">// experience</div>
-    <h2>Where I've done it.</h2>
-    <div class="timeline">
-      <div class="job">
-        <h3>Senior SDET / QA Lead · C2TReDS</h3>
-        <div class="meta">Nov 2023 – present · Noida · Remote</div>
-        <ul>
-          <li>Architected the Playwright + TypeScript framework for UI, API and E2E testing of the UFX and TReDS applications, integrated into CI/CD</li>
-          <li>Lead QA for factoring units, NACH debit mandates, multi-cycle NPCI settlement, CKYC and Signzy KYC/KYB</li>
-          <li>Built production-modelled JMeter performance tests and RBI-audit regression traceability</li>
-          <li>Building AI TestPilot; designed the Sentinel AI automation platform architecture</li>
-          <li>Run release readiness and RCA; mentor engineers</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>SDET · C2FO</h3>
-        <div class="meta">Jan 2022 – Nov 2023 · Noida · Remote</div>
-        <ul>
-          <li>Automated UI tests with Playwright and unit tests with Jest, cutting manual testing effort by 40%</li>
-          <li>Integrated suites into Azure DevOps pipelines; API testing with Postman and REST Assured; Docker &amp; Kubernetes deployments</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Software Engineer · C2FO</h3>
-        <div class="meta">Jul 2018 – Dec 2021 · Noida</div>
-        <ul><li>Built the Early Payment Platform and Billing Automation with ReactJS, NodeJS, TypeScript, PostgreSQL and GraphQL in a mono-repo</li></ul>
-      </div>
-      <div class="job">
-        <h3>Intern · C2FO</h3>
-        <div class="meta">Jan 2018 – Jul 2018</div>
-        <ul><li>Core Java, JSP, MySQL, MongoDB and Jenkins, as my first exposure to the fintech domain</li></ul>
-      </div>
+    <div class="kicker">Experience</div>
+    <h2 class="t">Career</h2>
+    <div class="job">
+      <div class="when"><b>Nov 2023 – Present</b>Noida · Remote</div>
+      <div><h3>Senior SDET · C2TReDS</h3><ul>
+        <li>Architected the Playwright and TypeScript automation framework for UI, API and end-to-end testing of the UFX and TReDS applications, integrated with CI/CD</li>
+        <li>Own test strategy and release sign-off for factoring units, NACH mandates, multi-cycle NPCI settlement, CKYC and Signzy KYC/KYB</li>
+        <li>Designed production-modelled performance tests and RBI audit traceability for regression</li>
+        <li>Leading AI TestPilot; designed the Sentinel platform architecture; mentor engineers</li>
+      </ul></div>
+    </div>
+    <div class="job">
+      <div class="when"><b>Jan 2022 – Nov 2023</b>Noida · Remote</div>
+      <div><h3>SDET · C2FO</h3><ul>
+        <li>Automated UI testing with Playwright and unit testing with Jest, reducing manual testing effort by 40%</li>
+        <li>Integrated test suites into Azure DevOps pipelines; API testing with Postman and REST Assured; Docker and Kubernetes deployments</li>
+      </ul></div>
+    </div>
+    <div class="job">
+      <div class="when"><b>Jul 2018 – Dec 2021</b>Noida</div>
+      <div><h3>Software Engineer · C2FO</h3><ul><li>Built the Early Payment Platform and billing automation with ReactJS, NodeJS, TypeScript, PostgreSQL and GraphQL</li></ul></div>
+    </div>
+    <div class="job">
+      <div class="when"><b>Jan 2018 – Jul 2018</b>Noida</div>
+      <div><h3>Engineering Intern · C2FO</h3><ul><li>Core Java, JSP, MySQL, MongoDB and Jenkins</li></ul></div>
     </div>
     <div class="edu">
-      <div><b>MCA, Computer Applications</b><span>SRMS Institutions (AKTU) · 2016 – 2018</span></div>
-      <div><b>BCA, Computer Applications</b><span>M.J.P. Rohilkhand University · 2013 – 2016</span></div>
+      <div><b>Master of Computer Applications (MCA)</b><span>SRMS Institutions, AKTU · 2016 – 2018</span></div>
+      <div><b>Bachelor of Computer Applications (BCA)</b><span>M.J.P. Rohilkhand University · 2013 – 2016</span></div>
     </div>
   </section>
 
-  <section id="skills">
-    <div class="kicker">// stack</div>
-    <h2>Tools I reach for.</h2>
+  <section id="expertise">
+    <div class="kicker">Expertise</div>
+    <h2 class="t">Technology</h2>
     <div class="skills">
-      <div class="card"><h4>automation</h4><div class="chips"><span class="chip">Playwright</span><span class="chip">TypeScript</span><span class="chip">Jest</span><span class="chip">POM</span><span class="chip">REST Assured</span><span class="chip">Postman</span></div></div>
-      <div class="card"><h4>performance &amp; data</h4><div class="chips"><span class="chip">JMeter</span><span class="chip">Workload modelling</span><span class="chip">GraphQL</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span></div></div>
-      <div class="card"><h4>devops &amp; cloud</h4><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Kafka</span></div></div>
-      <div class="card"><h4>engineering &amp; ai</h4><div class="chips"><span class="chip">ReactJS</span><span class="chip">NodeJS</span><span class="chip">Supabase</span><span class="chip">LLM test generation</span><span class="chip">Copilot</span><span class="chip">Cursor</span></div></div>
+      <div><h3>Automation</h3><p>Playwright, TypeScript, Jest, Page Object Model, REST Assured, Postman</p></div>
+      <div><h3>Performance and data</h3><p>JMeter, workload modelling, GraphQL, PostgreSQL, SQL</p></div>
+      <div><h3>DevOps and cloud</h3><p>GitHub Actions, Azure DevOps, Docker, Kubernetes, AWS, Kafka</p></div>
+      <div><h3>Engineering and AI</h3><p>ReactJS, NodeJS, Supabase, LLM-based test generation, PromptFoo, DeepEval</p></div>
     </div>
   </section>
+</div>
 
-  <section id="contact">
-    <div class="contact">
-      <div class="kicker">// contact</div>
-      <h2>Let's talk quality.</h2>
-      <p>Open to Senior / Staff SDET, QA Lead, QA Architect and AI Test Automation roles, in Noida / Gurugram or internationally (remote or relocation).</p>
-      <div class="ctas">
-        <a class="btn primary" href="https://www.linkedin.com/in/ajay03jul/" target="_blank" rel="noopener">Message me on LinkedIn</a>
-        <a class="btn" href="mailto:ajaygangwar.mca@gmail.com">ajaygangwar.mca@gmail.com</a>
-        <a class="btn" href="https://github.com/ajay-gangwar-sdet" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>© 2026 Ajay Gangwar · built by hand, tested by habit ✓</footer>
-
-<script>
-  const lines = [
-    ['<span class="g">❯</span> <span class="w">npx playwright test</span> <span class="c">--grep @critical</span>', 500],
-    ['', 250],
-    ['<span class="g">  ✓</span> <span class="d">settlement ›</span> multi-cycle NPCI file consumed', 300],
-    ['<span class="g">  ✓</span> <span class="d">nach ›</span> debit mandate → factoring unit', 300],
-    ['<span class="g">  ✓</span> <span class="d">kyc ›</span> CKYC search + bulk download', 300],
-    ['<span class="g">  ✓</span> <span class="d">api ›</span> invoice upload · GraphQL + S3', 300],
-    ['<span class="g">  ✓</span> <span class="d">perf ›</span> 50 concurrent buyers · bulk bid', 300],
-    ['<span class="g">  ✓</span> <span class="p">ai-testpilot ›</span> record → generate → execute', 400],
-    ['', 200],
-    ['<span class="g">  all green</span> <span class="d">·</span> <span class="y">RBI audit trail ✔</span> <span class="d">·</span> <span class="c">ready to ship</span><span class="cursor"></span>', 0],
-  ];
-  const el = document.getElementById('term');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.innerHTML = lines.map(l => l[0]).join('\n'); }
-  else { let i = 0; (function next(){ if (i >= lines.length) return; el.innerHTML += (i ? '\n' : '') + lines[i][0]; setTimeout(next, lines[i++][1]); })(); }
-
-  document.querySelectorAll('.filters .f').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.filters .f').forEach(x => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    document.querySelectorAll('.proj').forEach(p => p.style.display = (f === 'all' || p.dataset.c === f) ? '' : 'none');
-  }));
-</script>
+<section class="contact" id="contact"><div class="wrap">
+  <div class="kicker">Contact</div>
+  <h2>Open to senior test engineering roles</h2>
+  <p>I am open to Senior and Staff SDET, Test Automation Architect and Engineering Productivity roles in Noida, Gurugram or internationally, remote or with relocation.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://www.linkedin.com/in/ajay03jul/" target="_blank" rel="noopener">Contact on LinkedIn</a>
+    <a class="btn" href="mailto:ajaygangwar.mca@gmail.com">ajaygangwar.mca@gmail.com</a>
+    <a class="btn" href="https://github.com/ajay-gangwar-sdet" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Ajay Gangwar</div></footer>
 </body>
 </html>
